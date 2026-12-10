@@ -2,6 +2,7 @@
 #
 #   make            compila o robô virtual
 #   make subir      compila e levanta o servidor em http://localhost:8080
+#   make pacote-web gera o pacote estático com o simulador WebAssembly
 #   make test       o que roda em segundos: C, ponta a ponta e JS
 #   make test-lento os dois que sobem Chromium: gabaritos e navegador (~5 min)
 #   make test-tudo  tudo acima, mais o firmware e o app Android
@@ -12,14 +13,19 @@
 # tem os dois. Nada aqui usa npm — o projeto não tem uma dependência sequer.
 
 PORTA ?= 8080
+EMCC ?= emcc
+VERSAO_WEB ?= $(shell git rev-parse --short HEAD)
 
-.PHONY: all subir test test-lento test-tudo test-firmware test-android limpar
+.PHONY: all subir pacote-web test test-lento test-tudo test-firmware test-android limpar
 
 all:
 	$(MAKE) -C host
 
 subir: all
 	PORTA=$(PORTA) node bridge/server.js
+
+pacote-web:
+	EMCC="$(EMCC)" bash tool/empacotar_web.sh "$(VERSAO_WEB)"
 
 test: all
 	$(MAKE) -C tests test

@@ -15,3 +15,4 @@ android/app/.cxx/
 firmware/calibrar/.pio/
 tests/protocolo_test
 tests/tarefas_test
+/dist/

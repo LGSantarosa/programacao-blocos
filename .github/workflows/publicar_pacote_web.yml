@@ -1,0 +1,40 @@
+name: Publicar pacote web
+
+on:
+  push:
+    tags:
+      - 'web-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar o Emscripten
+        run: |
+          git clone --depth 1 --branch 4.0.23 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 4.0.23
+          "$RUNNER_TEMP/emsdk/emsdk" activate 4.0.23
+
+      - name: Gerar o pacote
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          make pacote-web VERSAO_WEB="$GITHUB_REF_NAME"
+
+      - name: Publicar a versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --latest=false \
+              --title "Programação Criativa Web ${GITHUB_REF_NAME#web-}" \
+              --notes "Editor e simulador para execução no navegador."
+          fi
+          if [ "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" = true ]; then
+            gh release upload "$GITHUB_REF_NAME" dist/prog_blocos-web.tar.gz --clobber
+            gh release edit "$GITHUB_REF_NAME" --draft=false
+          fi

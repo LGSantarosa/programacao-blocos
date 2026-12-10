@@ -27,6 +27,16 @@ node bridge/server.js        # sobe o servidor
 
 Abra **http://localhost:8080**.
 
+### Pacote para incorporar em outro site
+
+Com o Emscripten 4.0.23 ativo, `make pacote-web` gera
+`dist/prog_blocos-web.tar.gz`. O pacote contém o editor e o simulador em
+WebAssembly. Extraia o arquivo no diretório público do site e abra
+`prog_blocos/index.html`.
+
+Tags como `web-v0.1.0` acionam a publicação do pacote correspondente nas
+releases do GitHub. Cada site pode fixar a versão que usa.
+
 Se reclamar de `EADDRINUSE`, já tem algo na porta:
 
 ```bash

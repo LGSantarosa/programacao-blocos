@@ -34,8 +34,10 @@ Com o Emscripten 4.0.23 ativo, `make pacote-web` gera
 WebAssembly. Extraia o arquivo no diretório público do site e abra
 `prog_blocos/index.html`.
 
-Tags como `web-v0.1.0` acionam a publicação do pacote correspondente nas
-releases do GitHub. Cada site pode fixar a versão que usa.
+Os arquivos publicados ficam na [branch pacotes-web](https://github.com/LGSantarosa/programacao-blocos/tree/pacotes-web).
+Cada site pode fixar o commit de distribuição e o SHA-256 do arquivo. Com
+o GitHub Actions habilitado, tags como `web-v0.1.0` também acionam a
+publicação nas releases do GitHub.
 
 Se reclamar de `EADDRINUSE`, já tem algo na porta:
 
